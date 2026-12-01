@@ -724,6 +724,14 @@
   let _lastSurveyHtmls = {}; // keyed by survey type ("class0i", …)
   let _lastWorldJson = null; // World.to_dict() for the mainworld, used by Cargo tab
 
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function _injectTheme(html) {
     const t = document.documentElement.getAttribute("data-theme") || "dark";
     return html.replace(/(<html\b[^>]*)>/, function (_, p1) {
@@ -1135,7 +1143,7 @@
           </tr>`
         ).join("");
         panel.innerHTML =
-          `<p style="margin-bottom:0.75rem;color:var(--muted)">${manifest.world_name} — ${manifest.total_tons} tons available</p>` +
+          `<p style="margin-bottom:0.75rem;color:var(--muted)">${esc(manifest.world_name)} — ${manifest.total_tons} tons available</p>` +
           `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">` +
           `<thead><tr style="border-bottom:2px solid var(--border);color:var(--muted);text-align:left">` +
           `<th style="padding:0.3rem 0.5rem">D66</th>` +
@@ -1200,7 +1208,7 @@
         </tr>`
       ).join("");
       panel.innerHTML =
-        `<p style="margin-bottom:0.75rem;color:var(--muted)">${manifest.world_name} — ${total.toLocaleString()} tons total</p>` +
+        `<p style="margin-bottom:0.75rem;color:var(--muted)">${esc(manifest.world_name)} — ${total.toLocaleString()} tons total</p>` +
         `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">` +
         `<thead><tr style="border-bottom:2px solid var(--border);color:var(--muted);text-align:left">` +
         `<th style="padding:0.3rem 0.5rem">Tier</th>` +
