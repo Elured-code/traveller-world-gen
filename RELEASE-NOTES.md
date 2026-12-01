@@ -4,6 +4,19 @@
 **Sessions:** 178–
 **Tests:** 3522
 
+## Security fix: DOM XSS in Cargo / Freight panels (Session 204)
+
+`manifest.world_name` returned by `/api/cargo` and `/api/freight` was interpolated
+directly into `innerHTML` in `fastapi/static/system.html` without HTML-escaping.
+Because `world_name` echoes the user-supplied world `name` parameter verbatim, a
+payload like `<img src=x onerror=...>` would execute in the browser when the Cargo
+or Freight tab rendered.
+
+Fix: added a small `esc()` HTML-escape helper to `system.html` and applied it at
+both injection sites. No server-side changes. All 3476 tests pass.
+
+---
+
 ## Bug fix: System map not displayed in web app (Session 203)
 
 The system map tab was permanently blank in both the local FastAPI server and Azure.
